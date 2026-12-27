@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusPath - Find Your College</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+nav {
+    background: #142d4e;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #142d4e, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+.container {
+    width: 85%;
+    max-width: 850px;
+    background: white;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #142d4e;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    margin-top: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #142d4e;
+}
+
+#results {
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#results h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.college {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #2563eb;
+}
+
+.college h3 {
+    color: #142d4e;
+    margin-bottom: 12px;
+}
+
+.college p {
+    margin: 9px 0;
+}
+
+.facilities {
+    background: #eaf2ff;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+.register-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.register-btn:hover {
+    background: #142d4e;
+}
+
+footer {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container, #results {
+        width: 92%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>CampusPath 🎓</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#find">Find College</a>
+        <a href="#results">Colleges</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Find Your Perfect College</h1>
+    <p>Enter your academic details and discover colleges according to your eligibility.</p>
+</section>
+
+<div class="container" id="find">
+    <h2>Student Academic Details</h2>
+
+    <form id="collegeForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label>School Name</label>
+        <input type="text" id="school" placeholder="Enter your school name" required>
+
+        <label>Board</label>
+        <select id="board" required>
+            <option value="">Select Board</option>
+            <option value="CBSE">CBSE</option>
+            <option value="MP Board">MP Board</option>
+            <option value="ICSE">ICSE</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Class 10th Percentage</label>
+        <input type="number" id="ten" min="0" max="100" step="0.01"
+        placeholder="Enter 10th percentage" required>
+
+        <label>Class 12th Percentage</label>
+        <input type="number" id="twelve" min="0" max="100" step="0.01"
+        placeholder="Enter 12th percentage" required>
+
+        <label>Select Your Stream</label>
+        <select id="stream" required>
+            <option value="">Select Stream</option>
+            <option value="PCM">PCM</option>
+            <option value="PCB">PCB</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Arts">Arts</option>
+        </select>
+
+        <label>Subjects</label>
+        <select id="subject" required>
+            <option value="">Select Main Subject</option>
+            <option value="Maths">Mathematics</option>
+            <option value="Biology">Biology</option>
+            <option value="Commerce">Accountancy</option>
+            <option value="Arts">History</option>
+        </select>
+
+        <label>Entrance Examination</label>
+        <select id="exam" required>
+            <option value="">Select Exam</option>
+            <option value="None">None</option>
+            <option value="JEE">JEE</option>
+            <option value="NEET">NEET</option>
+        </select>
+
+        <label>Entrance Exam Percentile / Score</label>
+        <input type="number" id="score" min="0"
+        placeholder="Enter score (if applicable)" step="0.01">
+
+        <button type="submit">Find Eligible Colleges</button>
+
+    </form>
+</div>
+
+<div id="results">
+    <h2>Recommended Colleges</h2>
+    <div id="collegeList"></div>
+</div>
+
+<footer>
+    <p>© 2026 CampusPath | Student College Discovery Platform</p>
+</footer>
+
+<script>
+
+const colleges = [
+
+{
+    name: "City Engineering College",
+    stream: "PCM",
+    course: "B.Tech Computer Science",
+    min: 75,
+    exam: "JEE",
+    location: "Bhopal",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+},
+
+{
+    name: "Tech Institute of India",
+    stream: "PCM",
+    course: "B.Tech Engineering",
+    min: 65,
+    exam: "None",
+    location: "Indore",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+},
+
+{
+    name: "National Medical College",
+    stream: "PCB",
+    course: "MBBS",
+    min: 60,
+    exam: "NEET",
+    location: "Bhopal",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+},
+
+{
+    name: "Care Nursing College",
+    stream: "PCB",
+    course: "B.Sc Nursing",
+    min: 50,
+    exam: "None",
+    location: "Indore",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+},
+
+{
+    name: "Global Commerce College",
+    stream: "Commerce",
+    course: "B.Com",
+    min: 55,
+    exam: "None",
+    location: "Indore",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+},
+
+{
+    name: "Sunrise Arts College",
+    stream: "Arts",
+    course: "BA",
+    min: 50,
+    exam: "None",
+    location: "Bhopal",
+    hostel: "Available",
+    library: "Available",
+    lab: "Available",
+    sports: "Available",
+    placement: "Available"
+}
+
+];
+
+document.getElementById("collegeForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const ten = Number(document.getElementById("ten").value);
+    const twelve = Number(document.getElementById("twelve").value);
+    const stream = document.getElementById("stream").value;
+    const exam = document.getElementById("exam").value;
+
+    const results = document.getElementById("collegeList");
+
+    results.innerHTML = "";
+
+    if (ten < 0 || ten > 100 || twelve < 0 || twelve > 100) {
+        results.innerHTML = "<p style='text-align:center;padding:20px;'>Please enter percentages between 0 and 100.</p>";
+        return;
+    }
+
+    const eligible = colleges.filter(function(college) {
+
+        const streamMatch = college.stream === stream;
+
+        const percentageMatch = twelve >= college.min;
+
+        const examMatch = college.exam === "None" || college.exam === exam;
+
+        return streamMatch && percentageMatch && examMatch;
+
+    });
+
+    if (eligible.length === 0) {
+
+        results.innerHTML =
+        "<p style='text-align:center;padding:20px;'>Sorry " +
+        name + ", no matching colleges found. Please check your eligibility.</p>";
+
+        return;
+    }
+
+    eligible.forEach(function(college) {
+
+        results.innerHTML += `
+
+        <div class="college">
+
+            <h3>${college.name}</h3>
+
+            <p><b>Course:</b> ${college.course}</p>
+
+            <p><b>Location:</b> ${college.location}</p>
+
+            <p><b>Minimum Percentage:</b> ${college.min}%</p>
+
+            <p><b>Required Stream:</b> ${college.stream}</p>
+
+            <p><b>Entrance Exam:</b> ${college.exam}</p>
+
+            <div class="facilities">
+
+                <h4>College Facilities</h4>
+
+                <p>Hostel: ${college.hostel}</p>
+                <p>Library: ${college.library}</p>
+                <p>Computer Lab: ${college.lab}</p>
+                <p>Sports: ${college.sports}</p>
+                <p>Placement Support: ${college.placement}</p>
+
+            </div>
+
+            <a href="registration.html" class="register-btn">
+                Register Now
+            </a>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
